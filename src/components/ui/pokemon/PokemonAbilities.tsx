@@ -1,49 +1,25 @@
 import lodash from 'lodash';
-import type { PokemonInfo } from '../../../data/types/pokemon';
-import { toCapitalized } from '../../../utils/formatting.utils';
-import { createMemo, For } from 'solid-js';
+import type { Species } from '../../../data';
+import { abilityNames } from '../../../data/lookups';
 
 // Rendered to HTML by Astro, never hydrated, so lodash stays on the build machine.
 const { difference, intersection } = lodash;
 
 interface AbilitiesBarProps {
-  pokemon: PokemonInfo;
+  pokemon: Species;
 }
 
 export default function PokemonAbilities(props: AbilitiesBarProps) {
-  const current = () => props.pokemon.abilities ?? [];
-  const old = () => props.pokemon.old?.abilities ?? [];
-  const label = current().length === 1 ? 'Ability' : 'Abilities';
-
-  const commonAbilities = createMemo(() => intersection(current(), old()));
-  const removedAbilities = createMemo(() => difference(old(), current()));
-  const addedAbilities = createMemo(() => difference(current(), old()));
+  const current = [...new Set(abilityNames(props.pokemon))];
+  const old = [...new Set(abilityNames(props.pokemon.old))];
 
   return (
     <div>
-      <span>{label}:</span>
+      <span>{current.length === 1 ? 'Ability' : 'Abilities'}:</span>
       <div class='grid grid-flow-row'>
-        <For each={commonAbilities()}>
-          {(ability) => (
-            <span class='common'>
-              {toCapitalized(ability)}
-            </span>
-          )}
-        </For>
-        <For each={addedAbilities()}>
-          {(ability) => (
-            <span class='new'>
-              {toCapitalized(ability)}
-            </span>
-          )}
-        </For>
-        <For each={removedAbilities()}>
-          {(ability) => (
-            <span class='old'>
-              {toCapitalized(ability)}
-            </span>
-          )}
-        </For>
+        {intersection(current, old).map((a) => <span class='common'>{a}</span>)}
+        {difference(current, old).map((a) => <span class='new'>{a}</span>)}
+        {difference(old, current).map((a) => <span class='old'>{a}</span>)}
       </div>
     </div>
   );

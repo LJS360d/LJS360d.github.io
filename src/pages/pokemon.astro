@@ -2,7 +2,7 @@
 import PokemonComponent from "../components/ui/pokemon/PokemonComponent";
 import PokemonFilterDialog from "../components/ui/pokemon/PokemonFilterDialog.astro";
 import lodash from "lodash";
-import { baseMons, getMonAlternateForms } from "../data/lookups";
+import { baseMons, generation, getMonAlternateForms, stats, typeNames } from "../data/lookups";
 import ListPage from "../layouts/ListPage.astro";
 
 const { isEqual } = lodash;
@@ -11,13 +11,13 @@ const { isEqual } = lodash;
 // zero Pokémon data.
 const rows = baseMons.map((mon) => ({
   mon,
-  forms: getMonAlternateForms(mon.species),
-  searchKey: `${mon.species} ${mon.speciesName}`.toLowerCase(),
+  forms: getMonAlternateForms(mon),
+  searchKey: mon.name.toLowerCase(),
   attrs: {
-    "data-t": mon.types.map((t) => t.toLowerCase()).join(","),
-    "data-g": String(mon.generation),
-    "data-dt": isEqual(mon.types, mon.old?.types) ? undefined : "1",
-    "data-ds": isEqual(mon.stats, mon.old?.stats) ? undefined : "1",
+    "data-t": typeNames(mon).join(","),
+    "data-g": String(generation(mon)),
+    "data-dt": isEqual(typeNames(mon), typeNames(mon.old)) ? undefined : "1",
+    "data-ds": isEqual(stats(mon), stats(mon.old)) ? undefined : "1",
   },
 }));
 ---

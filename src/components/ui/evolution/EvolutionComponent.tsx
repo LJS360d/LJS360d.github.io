@@ -1,13 +1,12 @@
-import type {
-  EvolutionOutcome,
-  EvolutionPath,
-  EvolutionTree
-} from '../../../data/types/evolution';
+import type { Evolution } from '../../../data';
 import PokemonSpriteComponent from '../shared/PokemonSprite';
 import EvolutionClause from './EvolutionClause';
 
+type EvolutionPath = Evolution['evolutions'][number];
+type EvolutionOutcome = EvolutionPath['to'][number];
+
 interface EvolutionProps {
-  evolution: EvolutionTree;
+  evolution: Evolution;
   searchKey?: string;
 }
 

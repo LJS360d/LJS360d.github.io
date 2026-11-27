@@ -1,0 +1,902 @@
+[
+  {
+    "name": "Hardy",
+    "statUp": 1,
+    "statDown": 1,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      0,
+      0
+    ],
+    "battlePalacePercents": [
+      61,
+      68,
+      61,
+      68
+    ],
+    "battlePalaceFlavorText": 3,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Hardy",
+      "statUp": 1,
+      "statDown": 1,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        0,
+        0
+      ],
+      "battlePalacePercents": [
+        61,
+        68,
+        61,
+        68
+      ],
+      "battlePalaceFlavorText": 3,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Lonely",
+    "statUp": 1,
+    "statDown": 2,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      3,
+      0
+    ],
+    "battlePalacePercents": [
+      20,
+      45,
+      84,
+      92
+    ],
+    "battlePalaceFlavorText": 0,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Lonely",
+      "statUp": 1,
+      "statDown": 2,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        3,
+        0
+      ],
+      "battlePalacePercents": [
+        20,
+        45,
+        84,
+        92
+      ],
+      "battlePalaceFlavorText": 0,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Brave",
+    "statUp": 1,
+    "statDown": 3,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      4,
+      1
+    ],
+    "battlePalacePercents": [
+      70,
+      85,
+      32,
+      92
+    ],
+    "battlePalaceFlavorText": 1,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Brave",
+      "statUp": 1,
+      "statDown": 3,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        4,
+        1
+      ],
+      "battlePalacePercents": [
+        70,
+        85,
+        32,
+        92
+      ],
+      "battlePalaceFlavorText": 1,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Adamant",
+    "statUp": 1,
+    "statDown": 4,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      5,
+      0
+    ],
+    "battlePalacePercents": [
+      38,
+      69,
+      70,
+      85
+    ],
+    "battlePalaceFlavorText": 0,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Adamant",
+      "statUp": 1,
+      "statDown": 4,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        5,
+        0
+      ],
+      "battlePalacePercents": [
+        38,
+        69,
+        70,
+        85
+      ],
+      "battlePalaceFlavorText": 0,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Naughty",
+    "statUp": 1,
+    "statDown": 5,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      10,
+      0
+    ],
+    "battlePalacePercents": [
+      20,
+      90,
+      70,
+      92
+    ],
+    "battlePalaceFlavorText": 0,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Naughty",
+      "statUp": 1,
+      "statDown": 5,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        10,
+        0
+      ],
+      "battlePalacePercents": [
+        20,
+        90,
+        70,
+        92
+      ],
+      "battlePalaceFlavorText": 0,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Bold",
+    "statUp": 2,
+    "statDown": 1,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      13,
+      0
+    ],
+    "battlePalacePercents": [
+      30,
+      50,
+      32,
+      90
+    ],
+    "battlePalaceFlavorText": 1,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Bold",
+      "statUp": 2,
+      "statDown": 1,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        13,
+        0
+      ],
+      "battlePalacePercents": [
+        30,
+        50,
+        32,
+        90
+      ],
+      "battlePalaceFlavorText": 1,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Docile",
+    "statUp": 2,
+    "statDown": 2,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      15,
+      0
+    ],
+    "battlePalacePercents": [
+      56,
+      78,
+      56,
+      78
+    ],
+    "battlePalaceFlavorText": 3,
+    "battlePalaceSmokescreen": 2,
+    "old": {
+      "name": "Docile",
+      "statUp": 2,
+      "statDown": 2,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        15,
+        0
+      ],
+      "battlePalacePercents": [
+        56,
+        78,
+        56,
+        78
+      ],
+      "battlePalaceFlavorText": 3,
+      "battlePalaceSmokescreen": 2
+    }
+  },
+  {
+    "name": "Relaxed",
+    "statUp": 2,
+    "statDown": 3,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      16,
+      2
+    ],
+    "battlePalacePercents": [
+      25,
+      40,
+      75,
+      90
+    ],
+    "battlePalaceFlavorText": 0,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Relaxed",
+      "statUp": 2,
+      "statDown": 3,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        16,
+        2
+      ],
+      "battlePalacePercents": [
+        25,
+        40,
+        75,
+        90
+      ],
+      "battlePalaceFlavorText": 0,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Impish",
+    "statUp": 2,
+    "statDown": 4,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      18,
+      0
+    ],
+    "battlePalacePercents": [
+      69,
+      75,
+      28,
+      83
+    ],
+    "battlePalaceFlavorText": 1,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Impish",
+      "statUp": 2,
+      "statDown": 4,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        18,
+        0
+      ],
+      "battlePalacePercents": [
+        69,
+        75,
+        28,
+        83
+      ],
+      "battlePalaceFlavorText": 1,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Lax",
+    "statUp": 2,
+    "statDown": 5,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      19,
+      0
+    ],
+    "battlePalacePercents": [
+      35,
+      45,
+      29,
+      35
+    ],
+    "battlePalaceFlavorText": 2,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Lax",
+      "statUp": 2,
+      "statDown": 5,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        19,
+        0
+      ],
+      "battlePalacePercents": [
+        35,
+        45,
+        29,
+        35
+      ],
+      "battlePalaceFlavorText": 2,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Timid",
+    "statUp": 3,
+    "statDown": 1,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      20,
+      0
+    ],
+    "battlePalacePercents": [
+      62,
+      72,
+      30,
+      50
+    ],
+    "battlePalaceFlavorText": 2,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Timid",
+      "statUp": 3,
+      "statDown": 1,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        20,
+        0
+      ],
+      "battlePalacePercents": [
+        62,
+        72,
+        30,
+        50
+      ],
+      "battlePalaceFlavorText": 2,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Hasty",
+    "statUp": 3,
+    "statDown": 2,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      25,
+      0
+    ],
+    "battlePalacePercents": [
+      58,
+      95,
+      88,
+      94
+    ],
+    "battlePalaceFlavorText": 0,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Hasty",
+      "statUp": 3,
+      "statDown": 2,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        25,
+        0
+      ],
+      "battlePalacePercents": [
+        58,
+        95,
+        88,
+        94
+      ],
+      "battlePalaceFlavorText": 0,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Serious",
+    "statUp": 3,
+    "statDown": 3,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      27,
+      3
+    ],
+    "battlePalacePercents": [
+      34,
+      45,
+      29,
+      40
+    ],
+    "battlePalaceFlavorText": 3,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Serious",
+      "statUp": 3,
+      "statDown": 3,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        27,
+        3
+      ],
+      "battlePalacePercents": [
+        34,
+        45,
+        29,
+        40
+      ],
+      "battlePalaceFlavorText": 3,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Jolly",
+    "statUp": 3,
+    "statDown": 4,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      28,
+      0
+    ],
+    "battlePalacePercents": [
+      35,
+      40,
+      35,
+      95
+    ],
+    "battlePalaceFlavorText": 1,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Jolly",
+      "statUp": 3,
+      "statDown": 4,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        28,
+        0
+      ],
+      "battlePalacePercents": [
+        35,
+        40,
+        35,
+        95
+      ],
+      "battlePalaceFlavorText": 1,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Naive",
+    "statUp": 3,
+    "statDown": 5,
+    "backAnim": 0,
+    "pokeBlockAnim": [
+      29,
+      0
+    ],
+    "battlePalacePercents": [
+      56,
+      78,
+      56,
+      78
+    ],
+    "battlePalaceFlavorText": 3,
+    "battlePalaceSmokescreen": 2,
+    "old": {
+      "name": "Naive",
+      "statUp": 3,
+      "statDown": 5,
+      "backAnim": 0,
+      "pokeBlockAnim": [
+        29,
+        0
+      ],
+      "battlePalacePercents": [
+        56,
+        78,
+        56,
+        78
+      ],
+      "battlePalaceFlavorText": 3,
+      "battlePalaceSmokescreen": 2
+    }
+  },
+  {
+    "name": "Modest",
+    "statUp": 4,
+    "statDown": 1,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      33,
+      4
+    ],
+    "battlePalacePercents": [
+      35,
+      80,
+      34,
+      94
+    ],
+    "battlePalaceFlavorText": 1,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Modest",
+      "statUp": 4,
+      "statDown": 1,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        33,
+        4
+      ],
+      "battlePalacePercents": [
+        35,
+        80,
+        34,
+        94
+      ],
+      "battlePalaceFlavorText": 1,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Mild",
+    "statUp": 4,
+    "statDown": 2,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      36,
+      0
+    ],
+    "battlePalacePercents": [
+      44,
+      94,
+      34,
+      40
+    ],
+    "battlePalaceFlavorText": 2,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Mild",
+      "statUp": 4,
+      "statDown": 2,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        36,
+        0
+      ],
+      "battlePalacePercents": [
+        44,
+        94,
+        34,
+        40
+      ],
+      "battlePalaceFlavorText": 2,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Quiet",
+    "statUp": 4,
+    "statDown": 3,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      37,
+      0
+    ],
+    "battlePalacePercents": [
+      56,
+      78,
+      56,
+      78
+    ],
+    "battlePalaceFlavorText": 3,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Quiet",
+      "statUp": 4,
+      "statDown": 3,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        37,
+        0
+      ],
+      "battlePalacePercents": [
+        56,
+        78,
+        56,
+        78
+      ],
+      "battlePalaceFlavorText": 3,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Bashful",
+    "statUp": 4,
+    "statDown": 4,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      39,
+      0
+    ],
+    "battlePalacePercents": [
+      30,
+      88,
+      30,
+      88
+    ],
+    "battlePalaceFlavorText": 3,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Bashful",
+      "statUp": 4,
+      "statDown": 4,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        39,
+        0
+      ],
+      "battlePalacePercents": [
+        30,
+        88,
+        30,
+        88
+      ],
+      "battlePalaceFlavorText": 3,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Rash",
+    "statUp": 4,
+    "statDown": 5,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      42,
+      0
+    ],
+    "battlePalacePercents": [
+      30,
+      43,
+      27,
+      33
+    ],
+    "battlePalaceFlavorText": 2,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Rash",
+      "statUp": 4,
+      "statDown": 5,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        42,
+        0
+      ],
+      "battlePalacePercents": [
+        30,
+        43,
+        27,
+        33
+      ],
+      "battlePalaceFlavorText": 2,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Calm",
+    "statUp": 5,
+    "statDown": 1,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      45,
+      0
+    ],
+    "battlePalacePercents": [
+      40,
+      90,
+      25,
+      87
+    ],
+    "battlePalaceFlavorText": 1,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Calm",
+      "statUp": 5,
+      "statDown": 1,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        45,
+        0
+      ],
+      "battlePalacePercents": [
+        40,
+        90,
+        25,
+        87
+      ],
+      "battlePalaceFlavorText": 1,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Gentle",
+    "statUp": 5,
+    "statDown": 2,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      46,
+      5
+    ],
+    "battlePalacePercents": [
+      18,
+      88,
+      90,
+      95
+    ],
+    "battlePalaceFlavorText": 0,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Gentle",
+      "statUp": 5,
+      "statDown": 2,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        46,
+        5
+      ],
+      "battlePalacePercents": [
+        18,
+        88,
+        90,
+        95
+      ],
+      "battlePalaceFlavorText": 0,
+      "battlePalaceSmokescreen": 0
+    }
+  },
+  {
+    "name": "Sassy",
+    "statUp": 5,
+    "statDown": 3,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      47,
+      6
+    ],
+    "battlePalacePercents": [
+      88,
+      94,
+      22,
+      42
+    ],
+    "battlePalaceFlavorText": 2,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Sassy",
+      "statUp": 5,
+      "statDown": 3,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        47,
+        6
+      ],
+      "battlePalacePercents": [
+        88,
+        94,
+        22,
+        42
+      ],
+      "battlePalaceFlavorText": 2,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Careful",
+    "statUp": 5,
+    "statDown": 4,
+    "backAnim": 2,
+    "pokeBlockAnim": [
+      48,
+      0
+    ],
+    "battlePalacePercents": [
+      42,
+      92,
+      42,
+      47
+    ],
+    "battlePalaceFlavorText": 2,
+    "battlePalaceSmokescreen": 1,
+    "old": {
+      "name": "Careful",
+      "statUp": 5,
+      "statDown": 4,
+      "backAnim": 2,
+      "pokeBlockAnim": [
+        48,
+        0
+      ],
+      "battlePalacePercents": [
+        42,
+        92,
+        42,
+        47
+      ],
+      "battlePalaceFlavorText": 2,
+      "battlePalaceSmokescreen": 1
+    }
+  },
+  {
+    "name": "Quirky",
+    "statUp": 5,
+    "statDown": 5,
+    "backAnim": 1,
+    "pokeBlockAnim": [
+      53,
+      0
+    ],
+    "battlePalacePercents": [
+      56,
+      78,
+      56,
+      78
+    ],
+    "battlePalaceFlavorText": 3,
+    "battlePalaceSmokescreen": 0,
+    "old": {
+      "name": "Quirky",
+      "statUp": 5,
+      "statDown": 5,
+      "backAnim": 1,
+      "pokeBlockAnim": [
+        53,
+        0
+      ],
+      "battlePalacePercents": [
+        56,
+        78,
+        56,
+        78
+      ],
+      "battlePalaceFlavorText": 3,
+      "battlePalaceSmokescreen": 0
+    }
+  }
+]

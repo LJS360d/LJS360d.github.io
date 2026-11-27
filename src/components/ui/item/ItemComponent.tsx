@@ -1,9 +1,9 @@
-import type { ItemInfo } from '../../../data/types/item';
+import type { Item } from '../../../data';
 import { toCapitalized } from '../../../utils/formatting.utils';
 import ItemIcon from './ItemIcon';
 
 interface ItemComponentProps {
-  item: ItemInfo;
+  item: Item;
   searchKey?: string;
 }
 

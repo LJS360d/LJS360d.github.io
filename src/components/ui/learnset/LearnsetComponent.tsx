@@ -1,15 +1,12 @@
-import { For } from 'solid-js';
-import { moveById } from '../../../data/lookups';
-import type { Learnset } from '../../../data/types/learnset';
-import { toCapitalized } from '../../../utils/formatting.utils';
+import { getMoveName } from '../../../data/lookups';
+import type { Species } from '../../../data';
 
 interface LearnsetInfoProps {
-  learnset?: Learnset;
+  learnset: Species['levelUpLearnset'];
 }
 
 export default function LearnsetComponent(props: LearnsetInfoProps) {
-  const levelUpLearnset = () => props.learnset?.levelUpLearnset ?? [];
-  if (!levelUpLearnset().length) return null;
+  if (!props.learnset.length) return null;
   return (
     <div class='overflow-auto max-h-44 sb-base'>
       <table class='table-zebra table-xs'>
@@ -20,14 +17,12 @@ export default function LearnsetComponent(props: LearnsetInfoProps) {
           </tr>
         </thead>
         <tbody>
-          <For each={levelUpLearnset()}>
-            {(move) => (
-              <tr>
-                <td>{move.level}</td>
-                <td>{toCapitalized(moveById.get(move.move)?.name ?? '')}</td>
-              </tr>
-            )}
-          </For>
+          {props.learnset.map((move) => (
+            <tr>
+              <td>{move.level}</td>
+              <td>{getMoveName(move.move)}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

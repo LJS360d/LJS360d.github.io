@@ -1,27 +1,17 @@
-import {
-  PokemonTypeString,
-  type PokemonType,
-  type PokemonTypeEnum,
-} from '../../../data/types/pokemon.types';
+import { PokemonTypeString } from '../../../data/types/pokemon.types';
 
 interface TypeIconProps {
-  type: PokemonType | PokemonTypeEnum;
+  /** Type id, or a type name. */
+  type: number | string;
   strikeThrough?: boolean;
   new?: boolean;
 }
 
-export default function TypeIcon({
-  type,
-  strikeThrough,
-  new: isNew,
-}: TypeIconProps) {
-  const formattedType =
-    typeof type === 'number'
-      ? PokemonTypeString[type].toLowerCase()
-      : type.toLowerCase();
-  const klass = `type-${
-    formattedType === '???' ? 'mystery' : formattedType
-  } ${strikeThrough ? 'obst' : ''} ${isNew ? 'new-type' : ''}`;
-
-  return <span class={klass}>{formattedType}</span>;
+export default function TypeIcon({ type, strikeThrough, new: isNew }: TypeIconProps) {
+  const name = (typeof type === 'number' ? PokemonTypeString[type] : type).toLowerCase();
+  return (
+    <span class={`type-${name} ${strikeThrough ? 'obst' : ''} ${isNew ? 'new-type' : ''}`}>
+      {name}
+    </span>
+  );
 }

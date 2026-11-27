@@ -3,19 +3,19 @@ import MdChevronLeft from "~icons/material-symbols/chevron-left";
 import MdChevronRight from "~icons/material-symbols/chevron-right";
 import PokemonComponent from "../../components/ui/pokemon/PokemonComponent";
 import PokemonIconComponent from "../../components/ui/shared/PokemonIcon";
-import { pokemon } from "../../data";
+import { species } from "../../data";
 import Layout from "../../layouts/Layout.astro";
 import { getMonAlternateForms, getMonPaginator } from "../../data/lookups";
 
 export async function getStaticPaths() {
-  return pokemon.map((mon) => ({
-    params: { species: mon.species.toLowerCase() || "lugia_shadow" },
+  return species.map((mon) => ({
+    params: { species: String(mon.id) },
     props: { mon },
   }));
 }
 
 const { mon } = Astro.props;
-const [prev, next] = getMonPaginator(mon.species);
+const [prev, next] = getMonPaginator(mon);
 ---
 
 <Layout title="Pokémon">
@@ -24,12 +24,12 @@ const [prev, next] = getMonPaginator(mon.species);
       {
         prev && (
           <a
-            href={`/pokemon/${prev.species.toLowerCase()}`}
+            href={`/pokemon/${prev.id}`}
             class="flex items-center gap-2 rounded-lg border border-base-300 px-3 py-2 hover:bg-base-300/50"
           >
             <MdChevronLeft size={20} />
             <PokemonIconComponent species={prev.id} />
-            <span class="ml-2">{prev.speciesName}</span>
+            <span class="ml-2">{prev.name}</span>
           </a>
         )
       }
@@ -37,10 +37,10 @@ const [prev, next] = getMonPaginator(mon.species);
       {
         next && (
           <a
-            href={`/pokemon/${next.species.toLowerCase()}`}
+            href={`/pokemon/${next.id}`}
             class="flex items-center gap-2 rounded-lg border border-base-300 px-3 py-2 hover:bg-base-300/50"
           >
-            <span class="mr-2">{next.speciesName}</span>
+            <span class="mr-2">{next.name}</span>
             <PokemonIconComponent species={next.id} />
             <MdChevronRight size={20} />
           </a>
@@ -48,7 +48,7 @@ const [prev, next] = getMonPaginator(mon.species);
       }
     </div>
     <ul class="list-none p-0 m-0">
-      <PokemonComponent pokemon={mon} forms={getMonAlternateForms(mon.species)} />
+      <PokemonComponent pokemon={mon} forms={getMonAlternateForms(mon)} />
     </ul>
   </div>
 </Layout>

@@ -1,31 +1,3 @@
-import type { PokemonTypeEnum } from './pokemon.types';
-
-export interface MoveInfo {
-  accuracy: number;
-  additionalEffects: MoveAdditionalEffects[] | null;
-  category: MoveCategory;
-  criticalHitStage: MoveCriticalHitStage;
-  description: string;
-  effect: number;
-  flags: string[] | null;
-  id: number;
-  name: string;
-  power: number;
-  pp: number;
-  priority: number;
-  recoil: number;
-  target: number;
-  type: PokemonTypeEnum;
-  old: Omit<MoveInfo, "old"> | null;
-}
-
-export interface MoveAdditionalEffects {
-  moveEffect: number;
-  chance?: number;
-  self?: boolean;
-  onChargeTurnOnly?: boolean;
-}
-
 export enum MoveCategory {
   PHYSICAL = 0,
   SPECIAL = 1,

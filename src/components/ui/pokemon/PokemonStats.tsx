@@ -1,74 +1,39 @@
-import { createMemo } from 'solid-js';
-import type { PokemonInfo } from '../../../data/types/pokemon';
+import type { Species } from '../../../data';
+import { stats } from '../../../data/lookups';
 
 interface StatBarProps {
-  pokemon: PokemonInfo;
+  pokemon: Species;
 }
 
+const STAT_NAMES = ['HP', 'ATK', 'DEF', 'SPATK', 'SPDEF', 'SPE'];
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+const diffClass = (d: number) => (d > 0 ? 'new' : d < 0 ? 'text-red-500' : '');
+
 export default function PokemonStats(props: StatBarProps) {
-  const statNames = ['HP', 'ATK', 'DEF', 'SPATK', 'SPDEF', 'SPE'];
- const newStats = () => props.pokemon.stats;
-  const oldStats = () => props.pokemon.old?.stats ?? newStats();
-
-  const statDifferences = createMemo(() => {
-    const differences = [];
-    const newStatsArr = newStats();
-    const oldStatsArr = oldStats();
-    for (let i = 0; i < newStatsArr.length; i++) {
-      differences.push(newStatsArr[i] - oldStatsArr[i]);
-    }
-    return differences;
-  });
-
-  const oldBST = createMemo(() => oldStats().reduce((sum, num) => sum + num, 0));
-  const newBST = createMemo(() => newStats().reduce((sum, num) => sum + num, 0));
-  const BSTDifference = createMemo(() => statDifferences().reduce((sum, num) => sum + num, 0));
-
+  const current = stats(props.pokemon);
+  const old = stats(props.pokemon.old);
+  const bst = sum(current);
+  const oldBst = sum(old);
 
   return (
     <div class='grid grid-cols-2 gap-2'>
       <div>
-        {newStats().map((statValue, i) => (
-          <div
-            class='flex flex-row items-center justify-between w-28'
-          >
-            <span class='flex-1'>{statNames[i]}</span>
-            <span
-              class={
-                statDifferences()[i] > 0
-                  ? 'new'
-                  : statDifferences()[i] < 0
-                    ? 'text-red-500 '
-                    : ''
-              }>
-              {statValue}
-            </span>
+        {current.map((value, i) => (
+          <div class='flex flex-row items-center justify-between w-28'>
+            <span class='flex-1'>{STAT_NAMES[i]}</span>
+            <span class={diffClass(value - old[i])}>{value}</span>
           </div>
         ))}
         <div class='flex flex-row items-center justify-between w-28'>
           <span>BST</span>
-          <span
-            class={
-              BSTDifference() > 0
-                ? 'new'
-                : BSTDifference() < 0
-                  ? 'text-red-500'
-                  : ''
-            }>
-            {newBST()}
-          </span>
+          <span class={diffClass(bst - oldBst)}>{bst}</span>
         </div>
       </div>
       <div class='flex flex-col'>
-        {oldStats().map((stat, i) => (
-          <span
-            class={statDifferences()[i] !== 0 ? 'old' : 'invisible'}>
-            {stat}
-          </span>
+        {old.map((value, i) => (
+          <span class={value !== current[i] ? 'old' : 'invisible'}>{value}</span>
         ))}
-        <span class={newBST() !== oldBST() ? 'old' : 'invisible'}>
-          {oldBST()}
-        </span>
+        <span class={bst !== oldBst ? 'old' : 'invisible'}>{oldBst}</span>
       </div>
     </div>
   );

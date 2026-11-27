@@ -1,22 +1,18 @@
 import lodash from 'lodash';
-import type { PokemonInfo } from '../../../data/types/pokemon';
+import type { Species } from '../../../data';
+import { typeNames } from '../../../data/lookups';
 import TypeIcon from '../shared/TypeIcon';
-import { createMemo, For } from 'solid-js';
 
 // Rendered to HTML by Astro, never hydrated, so lodash stays on the build machine.
 const { difference, intersection } = lodash;
 
 interface TypeBarProps {
-  pokemon: PokemonInfo;
+  pokemon: Species;
 }
 
 function PokemonTyping(props: TypeBarProps) {
-  const current = () => props.pokemon.types;
-  const old = () => props.pokemon.old?.types ?? [];
-
-  const commonTypes = createMemo(() => intersection(current(), old()));
-  const removedTypes = createMemo(() => difference(old(), current()));
-  const addedTypes = createMemo(() => difference(current(), old()));
+  const current = typeNames(props.pokemon);
+  const old = typeNames(props.pokemon.old);
 
   return (
     <div class='flex flex-col gap-2'>
@@ -24,23 +20,11 @@ function PokemonTyping(props: TypeBarProps) {
       <div class='flex flex-row items-center'>
         <div class='grid grid-flow-col gap-2'>
           <div class='flex flex-wrap gap-2'>
-            <For each={commonTypes()}>
-              {(type) => (
-                <TypeIcon type={type} />
-              )}
-            </For>
-            <For each={addedTypes()}>
-              {(type) => (
-                <TypeIcon type={type} new />
-              )}
-            </For>
+            {intersection(current, old).map((type) => <TypeIcon type={type} />)}
+            {difference(current, old).map((type) => <TypeIcon type={type} new />)}
           </div>
           <div class='flex flex-wrap gap-2 justify-end'>
-            <For each={removedTypes()}>
-              {(type) => (
-                <TypeIcon type={type} strikeThrough />
-              )}
-            </For>
+            {difference(old, current).map((type) => <TypeIcon type={type} strikeThrough />)}
           </div>
         </div>
       </div>

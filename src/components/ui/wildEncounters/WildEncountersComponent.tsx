@@ -1,8 +1,5 @@
 import { Show } from "solid-js";
-import type {
-  MonsInfo,
-  WildEncounters,
-} from "../../../data/types/wild_encounters";
+import type { WildEncounters } from "../../../data";
 import { toCapitalized } from "../../../utils/formatting.utils";
 import PokemonIconComponent from "../shared/PokemonIcon";
 import PokemonItemDropComponent from "../shared/PokemonItemDrop";
@@ -43,7 +40,7 @@ function WildEncountersComponent(props: WildEncountersProps) {
 }
 
 interface EncountersGroupProps {
-  monsInfo: MonsInfo | null;
+  monsInfo: WildEncounters[`${"land" | "water" | "rockSmash" | "fishing"}MonsInfo`];
   label: string;
 }
 

@@ -1,38 +1,29 @@
-import { splitProps } from "solid-js";
-import type { PokemonInfo } from "../../../data/types/pokemon";
-import ItemIcon from "../item/ItemIcon";
+import type { Species } from '../../../data';
+import ItemIcon from '../item/ItemIcon';
 
 interface PokemonHeldItemsProps {
-  pokemon: PokemonInfo;
+  pokemon: Species;
 }
 
-function PokemonHeldItems(props: PokemonHeldItemsProps) {
-  const [newEntries,] = splitProps(props.pokemon, ["itemCommon", "itemRare"]);
-  const [old,] = splitProps(props.pokemon?.old ?? {} as PokemonInfo, ["itemCommon", "itemRare"]);
-
+function PokemonHeldItems({ pokemon }: PokemonHeldItemsProps) {
+  const slots = [
+    { label: 'Common held item', item: pokemon.itemCommon, old: pokemon.old.itemCommon },
+    { label: 'Rare held item', item: pokemon.itemRare, old: pokemon.old.itemRare },
+  ];
   return (
     <div class="flex flex-col items-start">
-      {!!newEntries.itemCommon && (
-        <div>
-          <span>Common held item</span>
-          {old.itemCommon !== undefined && old.itemCommon !== newEntries.itemCommon ? (
-            <div class="old">
-              <ItemIcon id={old.itemCommon} />
-            </div>
-          ) : null}
-          <ItemIcon id={newEntries.itemCommon} />
-        </div>
-      )}
-      {!!newEntries.itemRare && (
-        <div>
-          <span>Rare held item</span>
-          {old.itemRare !== undefined && old.itemRare !== newEntries.itemRare ? (
-            <div class="old">
-              <ItemIcon id={old.itemRare} />
-            </div>
-          ) : null}
-          <ItemIcon id={newEntries.itemRare} />
-        </div>
+      {slots.map(({ label, item, old }) =>
+        item ? (
+          <div>
+            <span>{label}</span>
+            {!!old && old !== item && (
+              <div class="old">
+                <ItemIcon id={old} />
+              </div>
+            )}
+            <ItemIcon id={item} />
+          </div>
+        ) : null,
       )}
     </div>
   );

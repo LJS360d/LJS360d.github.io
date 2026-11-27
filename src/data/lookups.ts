@@ -1,28 +1,11 @@
-import { items, learnsets, moves, pokemon } from './index';
-import type { EvolutionTree } from './types/evolution';
-import type { ItemInfo } from './types/item';
-import type { Learnset } from './types/learnset';
-import type { MoveInfo } from './types/move';
-import { PokemonFlags, type PokemonInfo } from './types/pokemon';
-import type { WildEncounters } from './types/wild_encounters';
+import { abilityById, items, moves, species, type Evolution, type Species, type WildEncounters } from './index';
+import { PokemonTypeString } from './types/pokemon.types';
 
 // Indexes and derived data, built once per build. Build-time only, like ./index.
 
-export const moveById: ReadonlyMap<number, MoveInfo> = new Map(
-  moves.map((m) => [m.id, m])
-);
-
-export const itemById: ReadonlyMap<number, ItemInfo> = new Map(
-  items.map((i) => [i.id, i])
-);
-
-export const monById: ReadonlyMap<number, PokemonInfo> = new Map(
-  pokemon.map((m) => [m.id, m])
-);
-
-export const learnsetBySpecies: ReadonlyMap<number, Learnset> = new Map(
-  learnsets.map((l) => [l.species, l])
-);
+export const moveById = new Map(moves.map((m) => [m.id, m]));
+export const itemById = new Map(items.map((i) => [i.id, i]));
+export const monById = new Map(species.map((m) => [m.id, m]));
 
 export function getMoveName(id: number): string {
   return moveById.get(id)?.name ?? `MOVE ID: ${id}`;
@@ -32,84 +15,70 @@ export function getItemName(id: number): string {
   return itemById.get(id)?.name ?? `ITEM ID: ${id}`;
 }
 
-const ALTERNATE_FORM_FLAGS: readonly PokemonFlags[] = [
-  PokemonFlags.alternateForm,
-  PokemonFlags.alolanForm,
-  PokemonFlags.galarianForm,
-  PokemonFlags.hisuianForm,
-  PokemonFlags.paldeanForm,
-];
+/** Ability names, without ABILITY_NONE slots. */
+export function abilityNames(mon: Pick<Species, 'abilities'>): string[] {
+  return mon.abilities.flatMap((id) => abilityById.get(id)?.name ?? []);
+}
 
-export const baseMons: readonly PokemonInfo[] = pokemon.filter(
-  ({ species, flags }) =>
-    !species.endsWith('_FEMALE') &&
-    !flags?.some((flag) => ALTERNATE_FORM_FLAGS.includes(flag))
+/** Type names, lowercase, with the duplicated slot of mono-types removed. */
+export function typeNames(mon: Pick<Species, 'types'>): string[] {
+  return [...new Set(mon.types.map((t) => PokemonTypeString[t].toLowerCase()))];
+}
+
+/** HP, ATK, DEF, SPATK, SPDEF, SPE */
+export function stats(mon: Species | Species['old']): number[] {
+  return [mon.baseHP, mon.baseAttack, mon.baseDefense, mon.baseSpAttack, mon.baseSpDefense, mon.baseSpeed];
+}
+
+const GEN_LAST_DEX = [151, 251, 386, 493, 649, 721, 809, 905, 1025];
+export function generation(mon: Species): number {
+  const i = GEN_LAST_DEX.findIndex((last) => mon.natDexNum <= last);
+  return i === -1 ? GEN_LAST_DEX.length + 1 : i + 1;
+}
+
+/** A species is a base form unless its form table points at another species first. */
+export const baseMons = species.filter(
+  (m) => !m.formSpeciesIdTable.length || m.formSpeciesIdTable[0] === m.id
 );
 
-const baseMonIndex: ReadonlyMap<string, number> = new Map(
-  baseMons.map((m, i) => [m.species, i])
-);
+const baseMonIndex = new Map(baseMons.map((m, i) => [m.id, i]));
 
-export function getMonPaginator(
-  species: string
-): [PokemonInfo | undefined, PokemonInfo | undefined] {
-  const i = baseMonIndex.get(species);
+export function getMonPaginator(mon: Species): [Species | undefined, Species | undefined] {
+  const i = baseMonIndex.get(mon.id);
   return i === undefined ? [undefined, undefined] : [baseMons[i - 1], baseMons[i + 1]];
 }
 
-const FORMS_BLACKLIST = new Set(['PORYGON_Z']);
-const NO_FORMS: readonly PokemonInfo[] = [];
-
-/** base species -> alternate forms, keyed off every underscore prefix. */
-const altForms: ReadonlyMap<string, PokemonInfo[]> = (() => {
-  const bySpecies = new Set(pokemon.map((m) => m.species));
-  const map = new Map<string, PokemonInfo[]>();
-  for (const mon of pokemon) {
-    if (FORMS_BLACKLIST.has(mon.species)) continue;
-    for (let cut = mon.species.indexOf('_'); cut !== -1; cut = mon.species.indexOf('_', cut + 1)) {
-      const base = mon.species.slice(0, cut);
-      if (!bySpecies.has(base)) continue;
-      const forms = map.get(base);
-      if (forms) forms.push(mon);
-      else map.set(base, [mon]);
-    }
-  }
-  return map;
-})();
-
-export function getMonAlternateForms(species: string): readonly PokemonInfo[] {
-  return altForms.get(species) ?? NO_FORMS;
+/** Alternate forms of a base species; none for the forms themselves. */
+export function getMonAlternateForms(mon: Species): Species[] {
+  const [base, ...forms] = mon.formSpeciesIdTable;
+  if (base !== mon.id) return [];
+  return forms.flatMap((id) => monById.get(id) ?? []);
 }
 
 // Search haystacks, emitted as `data-s` so the client never needs the datasets.
 
-export function evolutionSearchKey(evolution: EvolutionTree): string {
-  const names = new Set<number>([evolution.family]);
+export function evolutionSearchKey(evolution: Evolution): string {
+  const ids = new Set<number>([evolution.family]);
   for (const path of evolution.evolutions) {
-    names.add(path.from);
-    for (const outcome of path.to) names.add(outcome.species);
+    ids.add(path.from);
+    for (const outcome of path.to) ids.add(outcome.species);
   }
-  return speciesNames(names);
+  return speciesNames(ids);
 }
 
 export function wildEncountersSearchKey(encounters: WildEncounters): string {
-  const names = new Set<number>();
+  const ids = new Set<number>();
   for (const group of [
     encounters.landMonsInfo,
     encounters.waterMonsInfo,
     encounters.fishingMonsInfo,
     encounters.rockSmashMonsInfo,
   ]) {
-    for (const mon of group?.wildPokemon ?? []) names.add(mon.species);
+    for (const mon of group?.wildPokemon ?? []) ids.add(mon.species);
   }
-  return `${speciesNames(names)} ${encounters.locationName.toLowerCase()}`;
+  return `${speciesNames(ids)} ${encounters.locationName.toLowerCase()}`;
 }
 
 function speciesNames(ids: Iterable<number>): string {
-  const names: string[] = [];
-  for (const id of ids) {
-    const name = monById.get(id)?.speciesName;
-    if (name) names.push(name);
-  }
-  return names.join(' ').toLowerCase();
+  return [...ids].flatMap((id) => monById.get(id)?.name ?? []).join(' ').toLowerCase();
 }

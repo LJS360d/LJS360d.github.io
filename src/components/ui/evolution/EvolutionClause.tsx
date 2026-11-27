@@ -1,10 +1,10 @@
 import MdEast from '~icons/material-symbols/east';
-import type { EvolutionMethod } from '../../../data/types/evolution';
+import type { Evolution } from '../../../data';
 import Clause from './ClauseFactory';
 import { For } from 'solid-js';
 
 interface EvolutionClauseProps {
-  evo: EvolutionMethod[];
+  evo: Evolution['evolutions'][number]['to'][number]['methods'];
 }
 
 function EvolutionClause(props: EvolutionClauseProps) {

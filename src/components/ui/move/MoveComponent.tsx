@@ -2,14 +2,14 @@ import {
   getEffectStr,
   MoveCategory as MoveCategoryEnum,
   MoveTarget,
-  type MoveInfo,
 } from '../../../data/types/move';
+import type { Move } from '../../../data';
 import { toCapitalized } from '../../../utils/formatting.utils';
 import TypeIcon from '../shared/TypeIcon';
 import MoveCategory from './MoveCategoryIcon';
 
 interface MoveComponentProps {
-  move: MoveInfo;
+  move: Move;
   searchKey?: string;
 }
 function MoveComponent(props: MoveComponentProps) {

@@ -1,24 +1,3 @@
-export type PokemonType =
-  | 'NORMAL'
-  | 'FIRE'
-  | 'WATER'
-  | 'GRASS'
-  | 'ELECTRIC'
-  | 'ICE'
-  | 'FIGHTING'
-  | 'POISON'
-  | 'GROUND'
-  | 'FLYING'
-  | 'PSYCHIC'
-  | 'BUG'
-  | 'ROCK'
-  | 'GHOST'
-  | 'DARK'
-  | 'STEEL'
-  | 'FAIRY'
-  | 'DRAGON'
-  | '???';
-
 export enum PokemonTypeEnum {
   TYPE_NONE = 0,
   TYPE_NORMAL = 1,

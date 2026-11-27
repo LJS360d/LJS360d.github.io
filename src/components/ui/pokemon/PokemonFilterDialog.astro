@@ -1,10 +1,10 @@
 ---
-import { baseMons } from "../../../data/lookups";
+import { baseMons, generation } from "../../../data/lookups";
 import { UsedPokemonTypes } from "../../../data/types/pokemon.types";
 import { toCapitalized } from "../../../utils/formatting.utils";
 
 const types = Object.values(UsedPokemonTypes).map((t) => t.toUpperCase());
-const generations = [...new Set(baseMons.map((m) => m.generation))].sort(
+const generations = [...new Set(baseMons.map(generation))].sort(
   (a, b) => a - b,
 );
 

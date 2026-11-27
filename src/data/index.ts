@@ -1,24 +1,24 @@
-import evolutionsRaw from "./evolutions.json";
-import itemsRaw from "./items.json";
-import movesRaw from "./moves.json";
-import pokemonRaw from "./species.json";
-import learnsetsRaw from "./learnsets.json";
-import wildEncountersRaw from "./wild_encounters.json";
+import { getCollection, type CollectionEntry, type DataEntryMap } from 'astro:content';
 
-import type { WildEncounters } from "./types/wild_encounters";
-import type { EvolutionTree } from "./types/evolution";
-import type { ItemInfo } from "./types/item";
-import type { MoveInfo } from "./types/move";
-import type { PokemonInfo } from "./types/pokemon";
-import type { Learnset } from "./types/learnset";
+// Build-time only: never import from a hydrated island.
 
-// Build-time only: importing this from a hydrated island inlines ~11 MB of JSON
-// into the client bundle. `trainers.json` is not re-exported because nothing
-// renders it, and a barrel export makes it impossible to keep out of a chunk.
+export type Species = CollectionEntry<'species'>['data'];
+export type Move = CollectionEntry<'moves'>['data'];
+export type Item = CollectionEntry<'items'>['data'];
+export type Ability = CollectionEntry<'abilities'>['data'];
+export type Evolution = CollectionEntry<'evolutions'>['data'];
+export type WildEncounters = CollectionEntry<'wildEncounters'>['data'];
 
-export const evolutions = evolutionsRaw as EvolutionTree[];
-export const items = itemsRaw as ItemInfo[];
-export const moves = movesRaw as MoveInfo[];
-export const pokemon = pokemonRaw as PokemonInfo[];
-export const learnsets = learnsetsRaw as Learnset[];
-export const wildEncounters = wildEncountersRaw as WildEncounters[];
+const load = async <C extends keyof DataEntryMap>(name: C) =>
+  (await getCollection(name)).map((e) => e.data as CollectionEntry<C>['data']);
+
+/** Sorted by numeric id; the loader's store order is not guaranteed. */
+const byId = <T extends { id: number }>(rows: T[]) => rows.sort((a, b) => a.id - b.id);
+
+// The trailing sentinel species has no name.
+export const species = byId(await load('species')).filter((m) => m.name);
+export const moves = byId(await load('moves'));
+export const items = byId(await load('items'));
+export const evolutions = (await load('evolutions')).sort((a, b) => a.family - b.family);
+export const wildEncounters = await load('wildEncounters');
+export const abilityById = new Map((await getCollection('abilities')).map((e) => [Number(e.id), e.data]));
